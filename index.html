@@ -2006,8 +2006,15 @@ Com <strong>apenas registros em aberto</strong>, os mapas conclu&iacute;dos e ob
       <div class="imp-atalho">
         <div class="tt">&#128206; Atalho do Astro <span style="font-weight:400;color:var(--muted);font-size:11px;">(pegue uma vez, use sempre)</span></div>
         <div class="ln">
-          <b>1.</b> Clique em <b>Copiar o comando</b> &nbsp; <b>2.</b> Abra o Astro e aperte <b>F12</b> &nbsp;
-          <b>3.</b> V&aacute; na aba <b>Console</b> e cole (Ctrl+V), Enter
+          <b>1.</b> Clique em <b>Copiar o comando</b><br>
+          <b>2.</b> Abra o Astro e aperte <b>F12</b><br>
+          <b>3.</b> V&aacute; na aba <b>Console</b> e cole (Ctrl+V), Enter<br>
+          <span style="display:inline-block;margin-top:5px;padding:5px 9px;background:rgba(217,119,6,.12);
+            border-left:3px solid #D97706;border-radius:5px;">
+            <b>Na primeira vez em cada computador:</b> o Chrome bloqueia colar no Console e pede para voc&ecirc;
+            digitar <code style="background:var(--surface2);padding:1px 5px;border-radius:4px;">allow pasting</code>
+            e dar Enter. Fa&ccedil;a isso e cole de novo &mdash; s&oacute; precisa uma vez.
+          </span>
         </div>
         <div class="bts">
           <button class="btn-pri" style="background:#B45309;" onclick="copiarCmdAstro()">&#128203; Copiar o comando</button>
@@ -7850,7 +7857,7 @@ function gerarRelatorioAuditoria(){
 
 // ── CONTROLE DE VERSAO E SESSAO ──
 // Marcador da build. Trocado a cada publicação.
-const APP_VER='2026.12.01.1058'; /*BUILD*/
+const APP_VER='2026.12.01.1110'; /*BUILD*/
 let sessaoIniciadaEm=Date.now();
 let ultimaChecagem=0;
 let avisoVersaoMostrado=false;
