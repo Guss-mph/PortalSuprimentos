@@ -294,6 +294,9 @@ body.dark .aud-dif{background:#20243A;}
 .fab-diario{position:fixed;bottom:104px;right:32px;width:62px;height:62px;border-radius:50%;background:#B45309;color:#fff;border:none;font-size:26px;cursor:pointer;box-shadow:0 6px 20px rgba(180,83,9,.45);display:none;align-items:center;justify-content:center;z-index:201;transition:transform .15s;}
 .fab-diario.show{display:flex;}
 .fab-diario:hover{transform:scale(1.08);}
+.imp-lista input.dsel{font-family:inherit;font-size:11px;padding:2px 4px;border:1px solid var(--border);
+  border-radius:6px;background:var(--surface);color:var(--text);width:122px;}
+.imp-lista input.dsel.alt{border-color:#B45309;font-weight:600;}
 .imp-lista select.tsel{font-family:inherit;font-size:11px;padding:2px 4px;border:1px solid var(--border);
   border-radius:6px;background:var(--surface);color:var(--text);max-width:150px;}
 .imp-n.div{border-left:3px solid #D97706;}
@@ -2625,11 +2628,51 @@ const ABERTOS_NO_PORTAL = [];   /*ABERTOS*/
   console.log('%c' + saida.length + ' mapas em aberto, de ' + obras.length + ' obras.', 'font-size:13px;font-weight:bold');
   if (falhas.length) console.log('%cNao consegui ler ' + falhas.length + ' obra(s):', 'color:#B45309', falhas);
   let copiou = false;
-  try { await navigator.clipboard.writeText(texto); copiou = true; } catch (e) { try { copy(texto); copiou = true; } catch (e2) {} }
-  console.log(copiou
-    ? '%c>> Copiado! Abra o Portal de Suprimentos > Mapas de Cotacao > Importar do Astro e cole la.'
-    : '%c>> Nao copiou sozinho. Rode:  copy(window.__astro)  e cole no Portal.',
-    'color:green;font-weight:bold;font-size:13px');
+  try { await navigator.clipboard.writeText(texto); copiou = true; } catch (e) {}
+  if (!copiou) { try { copy(texto); copiou = true; } catch (e) {} }
+
+  if (copiou) {
+    console.log('%c>> Copiado! Abra o Portal de Suprimentos > Mapas de Cotacao > Importar do Astro e cole la.',
+      'color:green;font-weight:bold;font-size:13px');
+  } else {
+    // o Chrome nao deixa copiar com o foco no DevTools: mostramos uma caixa na pagina
+    const velho = document.getElementById('__astroCaixa');
+    if (velho) velho.remove();
+    const cx = document.createElement('div');
+    cx.id = '__astroCaixa';
+    cx.setAttribute('style', 'position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.65);' +
+      'display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;');
+    cx.innerHTML =
+      '<div style="background:#fff;color:#141414;border-radius:14px;padding:20px 22px;width:560px;max-width:92vw;' +
+      'box-shadow:0 20px 60px rgba(0,0,0,.4);">' +
+      '<div style="font-size:16px;font-weight:700;margin-bottom:6px;">' + saida.length +
+      ' mapas prontos, de ' + obras.length + ' obras</div>' +
+      '<div style="font-size:13px;color:#555;line-height:1.5;margin-bottom:12px;">' +
+      'Clique em <b>Copiar</b> abaixo e cole no Portal de Suprimentos, em ' +
+      '<b>Mapas de Cota&ccedil;&atilde;o &rsaquo; Importar do Astro</b>.</div>' +
+      '<textarea id="__astroTxt" readonly style="width:100%;height:90px;font-family:monospace;font-size:10px;' +
+      'border:1px solid #ddd;border-radius:8px;padding:8px;resize:none;"></textarea>' +
+      '<div style="display:flex;gap:10px;margin-top:12px;justify-content:flex-end;">' +
+      '<button id="__astroFechar" style="padding:9px 16px;border:1px solid #ccc;background:#fff;border-radius:8px;' +
+      'cursor:pointer;font-size:13px;font-family:inherit;">Fechar</button>' +
+      '<button id="__astroCopiar" style="padding:9px 20px;border:none;background:#B45309;color:#fff;border-radius:8px;' +
+      'cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;">Copiar</button></div></div>';
+    document.body.appendChild(cx);
+    document.getElementById('__astroTxt').value = texto;
+    document.getElementById('__astroFechar').onclick = function () { cx.remove(); };
+    document.getElementById('__astroCopiar').onclick = async function () {
+      const b = this, t = document.getElementById('__astroTxt');
+      t.focus(); t.select();
+      let fez = false;
+      try { await navigator.clipboard.writeText(texto); fez = true; } catch (e) {}
+      if (!fez) { try { fez = document.execCommand('copy'); } catch (e) {} }
+      b.textContent = fez ? 'Copiado!' : 'Use Ctrl+C';
+      b.style.background = fez ? '#0F766E' : '#B45309';
+      if (fez) setTimeout(function () { cx.remove(); }, 900);
+    };
+    console.log('%c>> Abri uma caixa na pagina com o resultado. Clique em Copiar.',
+      'color:#B45309;font-weight:bold;font-size:13px');
+  }
   return pacote;
 })();
 </script>
@@ -3197,7 +3240,7 @@ function analisarAstro(){
   });
   novos.sort(function(a,b){ return a.obra.localeCompare(b.obra)||(Number(a.numero)-Number(b.numero)); });
   impAnalise={novos:novos, repetidos:repetidos, semObra:semObra, dispensados:dispensados,
-              divergentes:divergentes, mostrarDisp:false, em:(pac&&pac.em)||''};
+              divergentes:divergentes, mostrarDisp:false, data:hojeISO(), em:(pac&&pac.em)||''};
   renderImportAstro();
 }
 
@@ -3206,6 +3249,7 @@ function renderImportAstro(){
   const semObraLista=Object.keys(a.semObra).sort();
   const soMinhas=document.getElementById('impSoMinhas');
   const marcado=soMinhas?soMinhas.checked:lerSoMinhas();
+  const hoje=hojeISO();
   let base=a.novos.slice();
   if(a.mostrarDisp)base=base.concat(a.dispensados.map(function(r){
     if(r.marcado===undefined)r.marcado=false; return r;
@@ -3247,7 +3291,9 @@ function renderImportAstro(){
           '<label><input type="checkbox" id="impSoMinhas" '+(marcado?'checked':'')+' onchange="gravarSoMinhas(this.checked);renderImportAstro()"> S&oacute; as minhas obras</label>'+
           '<span style="margin-left:auto;font-size:12px;color:var(--muted);">Trocar todos para:</span>'+
           '<select class="fsel" id="impTipo" onchange="tipoParaTodosImp(this.value)">'+tiposOpc+'</select>'+
-          '<span style="font-size:12px;color:var(--muted);">Data: <b>'+fmtBR(hojeISO())+'</b></span>'+
+          '<span style="font-size:12px;color:var(--muted);">Data para todos:</span>'+
+          '<input type="date" class="fsel" id="impData" value="'+(a.data||hojeISO())+'" max="'+hojeISO()+'" '+
+            'onchange="dataParaTodosImp(this.value)" style="padding:4px 8px;">'+
         '</div>'+
         '<div class="imp-sel">'+
           '<span class="cnt">'+sel.length+' de '+vis.length+' marcado'+(sel.length!==1?'s':'')+'</span>'+
@@ -3256,10 +3302,11 @@ function renderImportAstro(){
           '<span style="color:var(--muted);">Desmarque o que a engenharia controla.</span>'+
         '</div>'+
         '<div class="imp-lista"><table><thead><tr>'+
-          '<th class="ck"></th><th>Obra</th><th>N&ordm;</th><th>Servi&ccedil;o</th><th>Tipo</th><th>Etapa</th><th>Respons&aacute;vel</th>'+
+          '<th class="ck"></th><th>Obra</th><th>N&ordm;</th><th>Servi&ccedil;o</th><th>Tipo</th><th>Data</th><th>Etapa</th><th>Respons&aacute;vel</th>'+
         '</tr></thead><tbody>'+
         vis.map(function(r,i){
           const k=chaveMapa(r).replace(/"/g,'');
+          if(!r.data)r.data=a.data||hoje;
           return '<tr class="'+(r.marcado?'':'off')+'" onclick="virarImp(\''+k.replace(/'/g,"\\'")+'\')">'+
             '<td class="ck"><input type="checkbox" '+(r.marcado?'checked':'')+' onclick="event.stopPropagation();virarImp(\''+k.replace(/'/g,"\\'")+'\')"></td>'+
             '<td>'+r.obra+'</td><td style="font-weight:700">'+r.numero+'</td>'+
@@ -3267,6 +3314,8 @@ function renderImportAstro(){
             '<td onclick="event.stopPropagation()"><select class="tsel" onchange="tipoDoImp(\''+k.replace(/'/g,"\\'")+'\',this.value)">'+
               (tipos||[]).map(function(t){return '<option'+(t.nome===r.tipo?' selected':'')+'>'+t.nome+'</option>';}).join('')+
             '</select></td>'+
+            '<td onclick="event.stopPropagation()"><input type="date" class="dsel'+((r.data||hoje)!==hoje?' alt':'')+'" '+
+              'value="'+(r.data||hoje)+'" max="'+hoje+'" onchange="dataDoImp(\''+k.replace(/'/g,"\\'")+'\',this.value)"></td>'+
             '<td style="color:var(--muted);font-size:11px">'+rotEtapa(r.etapa)+'<br><span style="opacity:.7">'+r.status+'</span></td>'+
             '<td>'+(r.responsavel||'<span style="color:var(--red)">sem comprador</span>')+'</td></tr>';
         }).join('')+
@@ -3275,9 +3324,21 @@ function renderImportAstro(){
           '<label><input type="checkbox" id="impLembrar" checked> N&atilde;o mostrar os desmarcados nas pr&oacute;ximas vezes</label>'+
         '</div>'+
         '<div style="font-size:11.5px;color:var(--muted);margin-top:8px;">'+
-          'Vou lan&ccedil;ar <b>'+sel.length+'</b> mapa'+(sel.length!==1?'s':'')+' com a data de hoje. '+
+          (function(){
+            const ds=[...new Set(sel.map(function(r){return r.data||hoje;}))];
+            return 'Vou lan&ccedil;ar <b>'+sel.length+'</b> mapa'+(sel.length!==1?'s':'')+
+              (ds.length===1 ? ' com a data <b>'+fmtBR(ds[0])+'</b>'+(ds[0]===hoje?' (hoje)':'')
+                             : ' com <b>'+ds.length+' datas diferentes</b> (de '+fmtBR(ds.sort()[0])+' a '+fmtBR(ds[ds.length-1])+')')+
+              '. O prazo de cada um sai da sua data mais os dias do tipo. ';
+          })()+
           'O tipo foi adivinhado pelo nome do servi&ccedil;o e a etapa veio do status do Astro &mdash; confira e corrija na lista. '+
           'O respons&aacute;vel vem da Divis&atilde;o de Obras.</div>'+
+          (sel.length>60&&sel.every(function(r){return (r.data||hoje)===hoje;})
+            ? '<div class="imp-div" style="margin-top:10px;"><span class="tt">&#128197; Carga grande com a data de hoje</span>'+
+              'S&atilde;o '+sel.length+' mapas entrando como se tivessem chegado hoje. Os que est&atilde;o abertos no Astro h&aacute; meses '+
+              'v&atilde;o aparecer <b>em dia</b>, e o painel fica distorcido por um tempo.<br>'+
+              'Se boa parte for hist&oacute;rico antigo, escolha uma data anterior acima &mdash; ou importe em lotes, cada um com a sua data.</div>'
+            : '')+
         ''
       : '<div class="imp-ok">Nenhum mapa novo &mdash; tudo que veio do Astro j&aacute; est&aacute; no portal.</div>')+
 
@@ -3307,6 +3368,17 @@ function tipoDoImp(chave,valor){
   const a=impAnalise; if(!a)return;
   const r=a.novos.concat(a.dispensados).find(function(x){return chaveMapa(x)===chave;});
   if(r)r.tipo=valor;
+}
+function dataDoImp(chave,valor){
+  const a=impAnalise; if(!a)return;
+  const r=a.novos.concat(a.dispensados).find(function(x){return chaveMapa(x)===chave;});
+  if(r){ r.data=valor; renderImportAstro(); }
+}
+function dataParaTodosImp(valor){
+  const a=impAnalise; if(!a)return;
+  a.data=valor;
+  (a.visiveis||[]).forEach(function(r){ r.data=valor; });
+  renderImportAstro();
 }
 function tipoParaTodosImp(valor){
   const a=impAnalise; if(!a||!a.visiveis)return;
@@ -3378,10 +3450,16 @@ async function gravarImportAstro(){
   }
   const btn=document.getElementById('impBtnGravar');
   btn.disabled=true; btn.textContent='Importando...';
-  const data=hojeISO();
+  const limite=hojeISO();
+  const ruim=lista.filter(function(r){
+    const d=r.data||limite;
+    return !/^\d{4}-\d{2}-\d{2}$/.test(d) || d>limite;
+  });
+  if(ruim.length){toast('Corrija a data de '+ruim.length+' mapa(s)','err');return;}
   let ok=0, erro=0;
   for(const r of lista){
     const t=getTipo(r.tipo);
+    const data=r.data||limite;
     const body={id:Date.now()+Math.floor(Math.random()*1000), numero:r.numero, obra:r.obra, tipo:r.tipo,
       descricao:r.servico, responsavel:r.responsavel, data_solicitacao:data, prazo:addBiz(data,t.dias),
       obs:'Importado do Astro', concluido:false, etapa:r.etapa||'nao_iniciado', motivo_suspenso:''};
@@ -7772,7 +7850,7 @@ function gerarRelatorioAuditoria(){
 
 // ── CONTROLE DE VERSAO E SESSAO ──
 // Marcador da build. Trocado a cada publicação.
-const APP_VER='2026.12.01.1025'; /*BUILD*/
+const APP_VER='2026.12.01.1058'; /*BUILD*/
 let sessaoIniciadaEm=Date.now();
 let ultimaChecagem=0;
 let avisoVersaoMostrado=false;
