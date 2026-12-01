@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--red:#EF3236;--red-light:#FEE2E2;--green:#16A34A;--green-light:#DCFCE7;--yellow:#D97706;--yellow-light:#FEF3C7;--blue:#2563EB;--blue-light:#DBEAFE;--purple:#7C3AED;--purple-light:#EDE9FE;--orange:#EA580C;--orange-light:#FFEDD5;--gray:#6B7280;--dark:#2C2C2C;}
-body.light{--bg:#EBEBEB;--surface:#FFFFFF;--surface2:#F5F5F5;--border:#E0E0E0;--text:#1A1A1A;--muted:#6B6B6B;--shadow:0 1px 4px rgba(0,0,0,.08);--row-alert:#FEE9E9;--row-warn:#FDF3DC;--row-info:#E8F1FB;--row-reg:#F2EBFC;--row-aguard:#FFF1E3;}
+body.light{--bg:#EBEBEB;--surface:#FFFFFF;--surface2:#F5F5F5;--border:#E0E0E0;--text:#1A1A1A;--muted:#616161;--shadow:0 1px 4px rgba(0,0,0,.08);--row-alert:#FEE9E9;--row-warn:#FDF3DC;--row-info:#E8F1FB;--row-reg:#F2EBFC;--row-aguard:#FFF1E3;}
 body.dark{--bg:#0D0F18;--surface:#161927;--surface2:#1E2235;--border:#2A2F45;--text:#E8EAF0;--muted:#7A80A0;--shadow:0 1px 4px rgba(0,0,0,.4);--row-alert:#3A1D22;--row-warn:#3A2E18;--row-info:#172539;--row-reg:#241B38;--row-aguard:#3A2415;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
@@ -294,6 +294,64 @@ body.dark .aud-dif{background:#20243A;}
 .fab-diario{position:fixed;bottom:104px;right:32px;width:62px;height:62px;border-radius:50%;background:#B45309;color:#fff;border:none;font-size:26px;cursor:pointer;box-shadow:0 6px 20px rgba(180,83,9,.45);display:none;align-items:center;justify-content:center;z-index:201;transition:transform .15s;}
 .fab-diario.show{display:flex;}
 .fab-diario:hover{transform:scale(1.08);}
+.imp-lista select.tsel{font-family:inherit;font-size:11px;padding:2px 4px;border:1px solid var(--border);
+  border-radius:6px;background:var(--surface);color:var(--text);max-width:150px;}
+.imp-n.div{border-left:3px solid #D97706;}
+.imp-div{background:rgba(217,119,6,.10);border:1px solid rgba(217,119,6,.38);border-radius:8px;
+  padding:10px 12px;font-size:12px;line-height:1.55;margin-bottom:12px;}
+.imp-div .tt{display:block;font-weight:700;margin-bottom:5px;}
+.imp-div ul{margin:6px 0 0 18px;padding:0;}
+.imp-div li{margin-bottom:2px;}
+.imp-lista td.ck,.imp-lista th.ck{width:34px;text-align:center;padding-left:12px;}
+.imp-lista tr.off td:not(.ck){opacity:.4;}
+.imp-lista tbody tr{cursor:pointer;}
+.imp-lista tbody tr:hover{background:var(--surface2);}
+.imp-sel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;margin:10px 0 8px;}
+.imp-sel .cnt{font-weight:700;}
+.imp-sel button{background:none;border:1px solid var(--border);border-radius:7px;padding:4px 10px;
+  cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:600;color:var(--text);}
+.imp-sel button:hover{border-color:#B45309;}
+.imp-disp{font-size:11.5px;color:var(--muted);margin-top:8px;}
+.imp-disp a{color:#B45309;cursor:pointer;font-weight:600;text-decoration:underline;}
+.imp-atalho{border:1px dashed var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px;background:var(--surface);}
+.imp-atalho .tt{font-size:12px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:7px;}
+.imp-atalho .ln{font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:9px;}
+.imp-atalho .bts{display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
+.imp-bm{display:inline-flex;align-items:center;gap:6px;background:#B45309;color:#fff;text-decoration:none;
+  border-radius:8px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:grab;}
+.imp-bm:active{cursor:grabbing;}
+.imp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;margin-bottom:14px;}
+.imp-n{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--surface);}
+.imp-n .l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+.imp-n .v{font-size:22px;font-weight:700;line-height:1.2;}
+.imp-n.novo{border-left:3px solid var(--green);}
+.imp-n.rep{border-left:3px solid var(--border);}
+.imp-n.erro{border-left:3px solid var(--red);}
+.imp-area{width:100%;min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.45;
+  padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);resize:vertical;}
+.imp-area:focus{outline:none;border-color:var(--blue);}
+.imp-lista{max-height:300px;overflow:auto;border:1px solid var(--border);border-radius:10px;}
+.imp-lista table{width:100%;border-collapse:collapse;font-size:12px;}
+.imp-lista th{position:sticky;top:0;background:var(--surface2);text-align:left;padding:7px 10px;font-size:10px;
+  text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700;z-index:1;}
+.imp-lista td{padding:7px 10px;border-top:1px solid var(--border);}
+.imp-lista tr.fora{opacity:.5;}
+.imp-aviso{background:rgba(217,119,6,.10);border:1px solid rgba(217,119,6,.38);border-radius:8px;
+  padding:10px 12px;font-size:12px;line-height:1.55;margin-bottom:12px;}
+.imp-aviso .tt{display:block;font-weight:700;margin-bottom:4px;}
+.imp-aviso code{background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:11px;}
+.imp-ok{background:rgba(16,122,114,.10);border:1px solid rgba(16,122,114,.35);border-radius:8px;
+  padding:10px 12px;font-size:12px;margin-bottom:12px;}
+.imp-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;}
+.imp-ctl label{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;}
+.astro-box{grid-column:span 2;}
+.astro-box textarea{width:100%;min-height:62px;resize:vertical;font-family:inherit;font-size:13px;line-height:1.5;
+  padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);}
+.astro-box textarea:focus{outline:none;border-color:#0F766E;}
+.astro-dica{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.5;}
+.astro-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.astro-chip{font-size:10.5px;font-weight:600;background:var(--surface2);border:1px solid var(--border);
+  border-radius:20px;padding:2px 9px;color:var(--text);}
 .fab-menu{position:fixed;bottom:178px;right:32px;z-index:260;display:none;flex-direction:column;gap:6px;
   background-color:#FFFFFF;color:#141414;border:1px solid #D8DCE4;border-radius:16px;padding:8px;
   box-shadow:0 18px 44px rgba(0,0,0,.30),0 2px 8px rgba(0,0,0,.14);width:272px;
@@ -487,6 +545,64 @@ body.dark .di-imppick button.sel-neu{background:#2A2F45;color:#9CA3AF;}
 .gab-item.neu{border-left-color:var(--gray);}
 .gab-item-top{font-size:11px;color:var(--muted);margin-bottom:2px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
 .gab-item-txt{font-size:12px;color:var(--text);line-height:1.5;}
+/* grade de pessoas */
+.deq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:12px;margin-bottom:18px;}
+.deq-pc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .12s,border-color .12s;text-align:left;font-family:inherit;}
+.deq-pc:hover{transform:translateY(-2px);border-color:#B45309;}
+.deq-pc .tp{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.deq-pc .nm{font-size:14px;font-weight:700;color:var(--text);}
+.deq-pc .nv{font-size:10.5px;color:var(--muted);}
+.deq-pc .barra{display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--surface2);margin-bottom:8px;}
+.deq-pc .barra i{display:block;height:100%;}
+.deq-pc .nums{display:flex;gap:10px;font-size:11.5px;font-weight:600;color:var(--muted);flex-wrap:wrap;}
+.deq-pc .nums b{font-weight:700;}
+.deq-pc .ult{font-size:10.5px;color:var(--muted);margin-top:7px;}
+.deq-pc.vazio{opacity:.72;}
+.deq-pc.alerta{border-left:4px solid var(--red);}
+
+/* painel da pessoa */
+.deq-dash{margin-bottom:18px;}
+.deq-volta{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;
+  font-family:inherit;font-size:12px;font-weight:600;color:var(--text);margin-bottom:14px;}
+.deq-volta:hover{border-color:#B45309;}
+.deq-cab{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:16px;}
+.deq-cab .nm{font-size:21px;font-weight:700;line-height:1.15;}
+.deq-cab .nv{font-size:12px;color:var(--muted);}
+.deq-cab .acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.deq-paineis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+@media(max-width:1000px){.deq-paineis{grid-template-columns:1fr;}}
+.deq-bloco{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px 17px;box-shadow:var(--shadow);}
+.deq-bloco h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:13px;}
+.deq-bloco .vazio{font-size:12px;color:var(--muted);padding:6px 0;}
+
+/* barras de tema */
+.deq-tema{margin-bottom:11px;}
+.deq-tema .lb{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-bottom:4px;}
+.deq-tema .lb .q{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);}
+.deq-tema .bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--surface2);}
+.deq-tema .bar i{display:block;height:100%;}
+
+/* evolucao mensal */
+.deq-meses{display:flex;align-items:flex-end;gap:7px;height:104px;}
+.deq-mes{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;}
+.deq-mes .cols{flex:1;display:flex;align-items:flex-end;gap:2px;width:100%;justify-content:center;}
+.deq-mes .cols i{display:block;width:12px;border-radius:3px 3px 0 0;}
+.deq-mes.zero .cols{border-bottom:2px dashed var(--border);}
+.deq-mes.zero .lb{opacity:.55;}
+.deq-mes .lb{font-size:9.5px;color:var(--muted);white-space:nowrap;}
+.deq-leg{display:flex;gap:13px;font-size:10.5px;color:var(--muted);margin-top:11px;flex-wrap:wrap;}
+.deq-leg span{display:flex;align-items:center;gap:5px;}
+.deq-leg i{width:9px;height:9px;border-radius:2px;display:block;}
+
+/* resumo em numeros */
+.deq-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+@media(max-width:700px){.deq-nums{grid-template-columns:repeat(2,1fr);}}
+.deq-n{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);}
+.deq-n .l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:3px;}
+.deq-n .v{font-size:24px;font-weight:700;line-height:1.1;}
+.deq-n .s{font-size:10.5px;color:var(--muted);margin-top:2px;}
+
 .deq-ficha{background:var(--card);border:1px solid var(--border);border-left:4px solid #B45309;border-radius:12px;padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow);}
 .deq-ficha .fh{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
 .deq-ficha .fh .nm{font-size:15px;font-weight:700;}
@@ -1420,6 +1536,7 @@ body.tema-minimal[class*="pal-"] .logo-bar{background:var(--text) !important;}
       <span style="font-size:28px;">📋</span>
       <div><h2 style="font-size:20px;font-weight:700;">Mapas de Cotação</h2><p style="font-size:13px;color:var(--muted);">Registro e acompanhamento</p></div>
     </div>
+    <button class="di-b-btn sec" onclick="abrirImportAstro()" title="Colar o que voc&ecirc; copiou do Astro">&#128229; Importar do Astro</button>
   </div>
   <div class="stats-row" id="mc-stats"></div>
   <div id="etapaPills" class="etapa-pills"></div>
@@ -1855,12 +1972,65 @@ Com <strong>apenas registros em aberto</strong>, os mapas conclu&iacute;dos e ob
     <div class="f"><label>Coordenador</label><input id="odCoordenador" placeholder="Nome do coordenador"></div>
     <div class="f"><label>Apoio</label><input id="odApoio" placeholder="Nome do apoio"></div>
     <div class="f" style="grid-column:span 2"><label>Engenheiro</label><input id="odEngIni" placeholder="Nome do engenheiro"></div>
+    <div class="f astro-box"><label>Nomes no Astro</label>
+      <textarea id="odAstro" placeholder="HRLG&#10;HILTON E ROSANA - FASE CINZA&#10;HILTON E ROSANA - FASE AZUL" oninput="previaAstro()"></textarea>
+      <div class="astro-dica">Um nome por linha. Serve para a importa&ccedil;&atilde;o reconhecer esta obra quando o Astro a chama de outro jeito &mdash; sigla, Fase Cinza, Fase Azul. Deixe vazio se o nome &eacute; igual nos dois.</div>
+      <div class="astro-chips" id="odAstroPrevia"></div>
+      <label style="display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px;font-weight:600;cursor:pointer;">
+        <input type="checkbox" id="odImportar" checked> Buscar mapas desta obra no Astro
+      </label>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:3px;">Desmarque as obras que voc&ecirc; n&atilde;o acompanha &mdash; o comando nem visita elas.</div>
+    </div>
     <div class="f"><label>Status</label><select id="odStatus"><option value="andamento">Em andamento</option><option value="checklist">Checklist</option><option value="aguardando">Aguardando</option><option value="manutencao">Manuten&ccedil;&atilde;o</option><option value="regularizacao">Regulariza&ccedil;&atilde;o</option><option value="finalizada">Finalizada</option></select></div>
   </div>
   <div class="modal-foot">
     <button class="btn-sec" onclick="closeOv('ovObraDiv')">Cancelar</button>
     <button class="btn-del" id="odDelBtn" onclick="delObraDiv()" style="display:none">Excluir</button>
     <button class="btn-pri" style="background:#0F766E;" onclick="saveObraDiv()">Salvar</button>
+  </div>
+</div></div>
+
+<!-- IMPORTAR DO ASTRO -->
+<div class="overlay" id="ovImpAstro"><div class="modal" style="width:860px;max-width:95vw;">
+  <div class="modal-head"><h3>&#128229; Importar mapas do Astro</h3><button class="modal-x" onclick="closeOv('ovImpAstro')">&times;</button></div>
+  <div class="modal-body">
+    <div id="impPasso1">
+      <div class="imp-aviso">
+        <span class="tt">Como fazer</span>
+        Abra o Astro em <b>qualquer tela</b> e rode o atalho &mdash; ele varre as obras com pend&ecirc;ncia e copia sozinho.
+        Volte aqui e cole abaixo com Ctrl+V.
+      </div>
+      <div class="imp-atalho">
+        <div class="tt">&#128206; Atalho do Astro <span style="font-weight:400;color:var(--muted);font-size:11px;">(pegue uma vez, use sempre)</span></div>
+        <div class="ln">
+          <b>1.</b> Clique em <b>Copiar o comando</b> &nbsp; <b>2.</b> Abra o Astro e aperte <b>F12</b> &nbsp;
+          <b>3.</b> V&aacute; na aba <b>Console</b> e cole (Ctrl+V), Enter
+        </div>
+        <div class="bts">
+          <button class="btn-pri" style="background:#B45309;" onclick="copiarCmdAstro()">&#128203; Copiar o comando</button>
+        </div>
+        <details style="margin-top:10px;">
+          <summary style="font-size:11.5px;color:var(--muted);cursor:pointer;">Prefere um bot&atilde;o de um clique s&oacute;? (opcional)</summary>
+          <div class="ln" style="margin-top:8px;">
+            Arraste o bot&atilde;o abaixo at&eacute; a <b>barra de favoritos</b> do Chrome. Depois basta abrir o Astro e clicar nele &mdash; sem F12.<br>
+            N&atilde;o est&aacute; vendo a barra de favoritos? Aperte <b>Ctrl+Shift+B</b> para mostr&aacute;-la, e arraste de novo.<br>
+            <span style="color:var(--muted);">Se n&atilde;o funcionar, siga pelo comando acima &mdash; d&aacute; no mesmo.</span>
+          </div>
+          <div class="bts" style="margin-top:8px;">
+            <a class="imp-bm" id="impBookmarklet" href="#" onclick="return false;" draggable="true">&#128278; Puxar mapas do Astro</a>
+          </div>
+        </details>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;" id="impEscopo"></div>
+      </div>
+      <textarea class="imp-area" id="impTexto" placeholder="Cole aqui o que voc&ecirc; copiou do Astro..." oninput="document.getElementById('impBtnLer').disabled=!this.value.trim()"></textarea>
+    </div>
+    <div id="impPasso2" style="display:none;"></div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn-sec" onclick="closeOv('ovImpAstro')">Cancelar</button>
+    <button class="btn-sec" id="impBtnVoltar" style="display:none;" onclick="voltarImportAstro()">&larr; Colar de novo</button>
+    <button class="btn-pri" id="impBtnLer" disabled onclick="analisarAstro()">Analisar</button>
+    <button class="btn-pri" id="impBtnGravar" style="display:none;background:#0F766E;" onclick="gravarImportAstro()">Importar</button>
   </div>
 </div></div>
 
@@ -2167,11 +2337,17 @@ Com <strong>apenas registros em aberto</strong>, os mapas conclu&iacute;dos e ob
 
     <div class="stats-row" id="deq-stats"></div>
 
+    <!-- grade: uma pessoa por cartao -->
+    <div class="deq-grid" id="deqGrid"></div>
+
+    <!-- painel de uma pessoa -->
+    <div class="deq-dash" id="deqDash" style="display:none;"></div>
+
     <div id="deqFicha"></div>
 
-    <div class="card">
+    <div class="card" id="deqCardLista">
       <div class="tbl-head" style="gap:8px;flex-wrap:wrap;">
-        <span style="font-size:13px;font-weight:600;">Registros da equipe</span>
+        <span style="font-size:13px;font-weight:600;" id="deqListaTit">Registros da equipe</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
           <input class="fsel" id="deqFBusca" oninput="renderDiarioEq()" placeholder="&#128269; Pessoa, texto..." style="min-width:200px;">
           <select class="fsel" id="deqFPessoa" onchange="renderDiarioEq()"></select>
@@ -2353,6 +2529,110 @@ Com <strong>apenas registros em aberto</strong>, os mapas conclu&iacute;dos e ob
 <button class="fab" id="fabBtn">+</button>
 <div class="toast" id="toast"></div>
 
+<script type="text/plain" id="astroCmd">/* ===== AJUSTES (mude se quiser) ================================
+   SO_COM_PENDENCIA : true  = so obras com pendencia (rapido)
+                      false = TODAS as obras (demorado)
+   DE_CADA_VEZ      : quantas paginas buscar ao mesmo tempo
+   ============================================================== */
+const SO_COM_PENDENCIA = true;
+const DE_CADA_VEZ = 4;
+const SO_ESTAS_OBRAS = [];   /*LISTA*/
+const ABERTOS_NO_PORTAL = [];   /*ABERTOS*/
+/* ============================================================== */
+(async () => {
+  const lx = (t, n) => String(t == null ? '' : t).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 90);
+  // 1) busca a lista de obras, venha de onde vier a pagina atual
+  console.log('%cBuscando a lista de obras...', 'color:#B45309;font-weight:bold');
+  let obras = [];
+  try {
+    const r = await fetch('/mapas/mapasGrupoFiltro', { credentials: 'same-origin' });
+    if (!r.ok) { console.log('%cNao consegui abrir a lista de obras (HTTP ' + r.status + ').\nVoce esta com o Astro aberto e logado?', 'color:red;font-weight:bold'); return; }
+    const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+    const tab = doc.querySelector('#agrupado') || doc.querySelector('table');
+    if (!tab) { console.log('%cNao achei a tabela de obras em /mapas/mapasGrupoFiltro.\nRode com o Astro aberto (qualquer tela dele serve).', 'color:red;font-weight:bold'); return; }
+    [...tab.querySelectorAll('tbody tr')].forEach(tr => {
+      const c = [...tr.cells]; if (c.length < 3) return;
+      const nome = lx(c[0] && c[0].textContent, 70);
+      const pend = parseInt(String(c[2] && c[2].textContent).replace(/\D/g, '')) || 0;
+      if (!nome) return;
+      if (SO_COM_PENDENCIA && pend <= 0) return;
+      if (SO_ESTAS_OBRAS.length && SO_ESTAS_OBRAS.indexOf(nome.toUpperCase()) < 0) return;
+      const b = tr.querySelector('[onclick*="/mapas/mapas/"]');
+      const m = b && (b.getAttribute('onclick') || '').match(/\/mapas\/mapas\/(\d+)/);
+      if (m) obras.push({ nome, id: m[1], pendente: pend });
+    });
+  } catch (e) { console.log('%cFalhou ao buscar a lista: ' + lx(e, 120), 'color:red;font-weight:bold'); return; }
+
+  if (!obras.length) {
+    console.log('%cNenhuma obra para varrer.', 'color:#B45309;font-weight:bold');
+    if (SO_ESTAS_OBRAS.length) console.log('   Nenhuma das obras do portal esta com pendencia no Astro agora.');
+    else if (SO_COM_PENDENCIA) console.log('   Para varrer todas, troque SO_COM_PENDENCIA para false na 1a linha.');
+    return;
+  }
+
+  // 2) abre os mapas de cada obra, por tras
+  console.log('%cVarrendo ' + obras.length + ' obra(s)' +
+    (SO_ESTAS_OBRAS.length ? ' (so as do portal)' : ' (todas com pendencia)') + '...',
+    'color:#B45309;font-weight:bold;font-size:13px');
+  const ABERTOS = /digita|cota|aguard|anda|pend/i;
+  const PORTAL = {}; ABERTOS_NO_PORTAL.forEach(function(k){ PORTAL[k] = 1; });
+  const saida = [], falhas = [];
+  let feitas = 0;
+
+  async function uma(o) {
+    try {
+      const r = await fetch('/mapas/mapas/' + o.id, { credentials: 'same-origin' });
+      if (!r.ok) { falhas.push({ obra: o.nome, http: r.status }); return; }
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const tab = doc.querySelector('#tabela-dados') || doc.querySelector('table');
+      if (!tab) { falhas.push({ obra: o.nome, erro: 'sem tabela' }); return; }
+      const cab = [...tab.querySelectorAll('thead th')].map(x => lx(x.textContent, 40).toUpperCase());
+      const col = (...a) => { for (const k of a) { const i = cab.findIndex(c => c.includes(k)); if (i >= 0) return i; } return -1; };
+      const cId = col('ID'), cObra = col('OBRA'), cSrv = col('SERVI'), cNum = col('MAPA CLIENTE', 'NUM'), cSt = col('STATUS');
+      [...tab.querySelectorAll('tbody tr')].forEach(tr => {
+        const c = [...tr.cells]; if (c.length < 4) return;
+        const st = lx(c[cSt] && c[cSt].textContent, 30);
+        const num = lx(c[cNum] && c[cNum].textContent, 12).replace(/\D/g, '');
+        if (!num) return;
+        const nomeObra = lx((c[cObra] && c[cObra].textContent) || o.nome, 70);
+        // em aberto sempre; fechado so se o portal ainda tem esse mapa aberto
+        if (!ABERTOS.test(st) && !PORTAL[nomeObra.toUpperCase() + '|' + num]) return;
+        saida.push([
+          nomeObra,
+          num,
+          lx(c[cSrv] && c[cSrv].textContent, 90),
+          st,
+          lx(c[cId] && c[cId].textContent, 12).replace(/\D/g, '')
+        ]);
+      });
+    } catch (e) { falhas.push({ obra: o.nome, erro: lx(e, 80) }); }
+    feitas++;
+    if (feitas % DE_CADA_VEZ === 0 || feitas === obras.length)
+      console.log('  ' + feitas + '/' + obras.length + ' — ' + saida.length + ' mapas em aberto ate agora');
+  }
+
+  for (let i = 0; i < obras.length; i += DE_CADA_VEZ) {
+    await Promise.all(obras.slice(i, i + DE_CADA_VEZ).map(uma));
+    if (i + DE_CADA_VEZ < obras.length) await new Promise(r => setTimeout(r, 250));
+  }
+
+  const pacote = { origem: 'astro', em: new Date().toISOString().slice(0, 10),
+    obras_varridas: obras.length, campos: ['obra', 'numero', 'servico', 'status', 'id_astro'], mapas: saida };
+  const texto = JSON.stringify(pacote);
+  window.__astro = texto;
+
+  console.log('%c=== PRONTO ===', 'font-size:15px;font-weight:bold;color:#0F766E');
+  console.log('%c' + saida.length + ' mapas em aberto, de ' + obras.length + ' obras.', 'font-size:13px;font-weight:bold');
+  if (falhas.length) console.log('%cNao consegui ler ' + falhas.length + ' obra(s):', 'color:#B45309', falhas);
+  let copiou = false;
+  try { await navigator.clipboard.writeText(texto); copiou = true; } catch (e) { try { copy(texto); copiou = true; } catch (e2) {} }
+  console.log(copiou
+    ? '%c>> Copiado! Abra o Portal de Suprimentos > Mapas de Cotacao > Importar do Astro e cole la.'
+    : '%c>> Nao copiou sozinho. Rode:  copy(window.__astro)  e cole no Portal.',
+    'color:green;font-weight:bold;font-size:13px');
+  return pacote;
+})();
+</script>
 <script>
 const SB_URL='https://igbwrfocjflbezjfdkzh.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnYndyZm9jamZsYmV6amZka3poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2MzgxODcsImV4cCI6MjA5NzIxNDE4N30.wCP2wLAFL493VAPiFQZ18NYjvqhLySSXpUJdO48iKM8';
@@ -2744,6 +3024,405 @@ function etiquetaAlheia(m){
   const dono=donoDaObra(m.obra);
   if(!dono||!m.responsavel||dono===m.responsavel)return '';
   return '<span class="tag-alheia">obra de '+dono+'</span>';
+}
+// ══════════════════════════════════════════
+//  IMPORTAR MAPAS DO ASTRO
+// ══════════════════════════════════════════
+let impAnalise=null;
+function hojeISO(){const d=new Date();d.setHours(0,0,0,0);return toISO(d);}
+
+// ── mapas que voce escolheu nao controlar (ficam fora das proximas vezes) ──
+// ── tipo sugerido pelo nome do servico (a ordem importa) ──
+const REGRAS_TIPO=[
+  {serv:/(loca[cç][aã]o|alug|caçamba|andaime|betoneira|martelete|compactador|escora|pontalete)/i, tipo:/loca/i},
+  {serv:/(urgent|emerg)/i, tipo:/urgent/i},
+  {serv:/(equipamento|retroescav|m[aá]quina|projetor|vibrador|elevador|guindaste|munck)/i, tipo:/equipament/i},
+  {serv:/(porcelanato|lou[cç]a|metais|revestimento|m[aá]rmore|granito|esquadria|vidro|lumin[aá]ri|el[eé]tric|hidr[aá]ulic|gesso|drywall|ar condicionado|fotovolta|banheira|sauna|piscina|marmorari|serralheri|boserie|tela|mosquet)/i, tipo:/especializad/i, grupo:'material'},
+  {serv:/(m[aã]o de obra|instala|execu|pintura|limpeza|frete|i[cç]amento|terraplan|bombeament|demoli|escava|equipe t[eé]cnica|ajudante|impermeabiliza|regulariza|tratamento|furo|plotagem|mudan[cç]a)/i, tipo:/servi[cç]o/i},
+  {serv:/(material b[aá]sico|b[aá]sico|cimento|areia|argamassa|tijolo|bloco|a[cç]o|concreto|madeira|cantoneira|ralo|rufo|manilha|isopor|placa|rodap|tampa|conector|caixa)/i, tipo:/material b/i},
+];
+function tipoSugerido(servico, padrao){
+  const t=String(servico||'');
+  for(const r of REGRAS_TIPO){
+    if(!r.serv.test(t))continue;
+    const achou=(tipos||[]).find(function(x){return r.tipo.test(x.nome);});
+    if(achou)return achou.nome;
+  }
+  return padrao;
+}
+// ── etapa do portal a partir do status do Astro ──
+function etapaDoStatus(st){
+  const t=String(st||'');
+  if(/cota/i.test(t))return 'em_cotacao';
+  if(/baliza|aguard/i.test(t))return 'balizando';
+  return 'nao_iniciado';
+}
+// ── o checkbox "so as minhas" fica lembrado ──
+function chaveMinhas(){ return 'astroSoMinhas_'+(currentUser||'x'); }
+function lerSoMinhas(){ try{ return localStorage.getItem(chaveMinhas())==='1'; }catch(e){ return false; } }
+function gravarSoMinhas(v){ try{ localStorage.setItem(chaveMinhas(), v?'1':'0'); }catch(e){} }
+
+function chaveDisp(){ return 'astroDispensados_'+(currentUser||'x'); }
+function lerDispensados(){
+  try{ return JSON.parse(localStorage.getItem(chaveDisp())||'[]'); }catch(e){ return []; }
+}
+function gravarDispensados(l){
+  try{ localStorage.setItem(chaveDisp(),JSON.stringify(l.slice(0,3000))); }catch(e){}
+}
+function chaveMapa(r){ return r.obra+'|'+r.numero; }
+
+// as obras que o comando deve visitar: ativas, marcadas, e com nome conhecido
+function obrasDoAstro(){
+  return (obrasDivisao.length?obrasDivisao:obras).filter(function(o){
+    if(o.importar_astro===false)return false;
+    return !/finaliz/i.test(String(o.status||''));
+  });
+}
+function obrasParaOAstro(){
+  const nomes=[];
+  obrasDoAstro().forEach(function(o){
+    nomes.push(String(o.nome||'').toUpperCase());
+    listaAstro(o.nomes_astro).forEach(function(a){nomes.push(a.toUpperCase());});
+  });
+  return nomes.filter(function(x,i,a){return x&&a.indexOf(x)===i;});
+}
+function cmdAstro(){
+  const el=document.getElementById('astroCmd');
+  if(!el)return '';
+  let t=el.textContent.trim();
+  const nomes=obrasParaOAstro();
+  if(nomes.length)t=t.replace('const SO_ESTAS_OBRAS = [];   /*LISTA*/',
+    'const SO_ESTAS_OBRAS = '+JSON.stringify(nomes)+';');
+  // para o comando conseguir apontar o que o Astro ja fechou e aqui segue aberto
+  const abertos=(mapas||[]).filter(function(m){return !m.concluido;}).map(function(m){
+    const o=(obrasDivisao.length?obrasDivisao:obras).find(function(x){return x.nome===m.obra;});
+    const nomesObra=[String(m.obra||'').toUpperCase()];
+    if(o)listaAstro(o.nomes_astro).forEach(function(a){nomesObra.push(a.toUpperCase());});
+    return nomesObra.map(function(n){return n+'|'+m.numero;});
+  }).reduce(function(a,b){return a.concat(b);},[]);
+  if(abertos.length)t=t.replace('const ABERTOS_NO_PORTAL = [];   /*ABERTOS*/',
+    'const ABERTOS_NO_PORTAL = '+JSON.stringify(abertos.slice(0,4000))+';');
+  return t;
+}
+function copiarCmdAstro(){
+  const t=cmdAstro();
+  if(!t){toast('N\u00e3o achei o comando','err');return;}
+  navigator.clipboard.writeText(t).then(function(){
+    toast('Comando copiado. Abra o Astro, aperte F12, v\u00e1 em Console e cole.');
+  }).catch(function(){
+    const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);
+    a.select();try{document.execCommand('copy');toast('Comando copiado.');}catch(e){toast('N\u00e3o consegui copiar','err');}
+    document.body.removeChild(a);
+  });
+}
+function montarBookmarklet(){
+  const a=document.getElementById('impBookmarklet');if(!a)return;
+  const t=cmdAstro();if(!t)return;
+  a.href='javascript:'+encodeURIComponent(t);
+  a.title='Arraste para a barra de favoritos do Chrome';
+}
+function abrirImportAstro(){
+  document.getElementById('impTexto').value='';
+  document.getElementById('impPasso1').style.display='';
+  document.getElementById('impPasso2').style.display='none';
+  document.getElementById('impPasso2').innerHTML='';
+  document.getElementById('impBtnLer').style.display='';
+  document.getElementById('impBtnLer').disabled=true;
+  document.getElementById('impBtnGravar').style.display='none';
+  document.getElementById('impBtnVoltar').style.display='none';
+  impAnalise=null;
+  montarBookmarklet();
+  const esc=document.getElementById('impEscopo');
+  if(esc){
+    const fonte=(obrasDivisao.length?obrasDivisao:obras);
+    const dentro=obrasDoAstro().length;
+    const desm=fonte.filter(function(o){return o.importar_astro===false;}).length;
+    const fim=fonte.length-dentro-desm;
+    esc.innerHTML='Vai procurar em <b>'+dentro+'</b> obra'+(dentro!==1?'s':'')+' do portal'+
+      (desm?' &middot; '+desm+' desmarcada'+(desm!==1?'s':''):'')+
+      (fim>0?' &middot; '+fim+' finalizada'+(fim!==1?'s':''):'')+
+      '. Mudou alguma obra? Copie o comando de novo.';
+  }
+  openOv('ovImpAstro');
+  setTimeout(function(){const t=document.getElementById('impTexto');if(t)t.focus();},120);
+}
+function voltarImportAstro(){
+  document.getElementById('impPasso1').style.display='';
+  document.getElementById('impPasso2').style.display='none';
+  document.getElementById('impBtnLer').style.display='';
+  document.getElementById('impBtnLer').disabled=!document.getElementById('impTexto').value.trim();
+  document.getElementById('impBtnGravar').style.display='none';
+  document.getElementById('impBtnVoltar').style.display='none';
+}
+
+function analisarAstro(){
+  let pac;
+  try{
+    pac=JSON.parse(document.getElementById('impTexto').value.trim());
+  }catch(e){ toast('N\u00e3o consegui ler. Copie de novo l\u00e1 no Astro e cole inteiro.','err'); return; }
+  const linhas=(pac&&pac.mapas)||[];
+  if(!Array.isArray(linhas)||!linhas.length){ toast('Nenhum mapa nesse texto.','err'); return; }
+
+  const novos=[], repetidos=[], semObra={}, dispensados=[], divergentes=[];
+  const jaDisp=lerDispensados();
+  linhas.forEach(function(l){
+    const nomeAstro=String(l[0]||'').trim();
+    const numero=String(l[1]||'').replace(/\D/g,'');
+    const servico=String(l[2]||'').trim();
+    const status=String(l[3]||'').trim();
+    if(!numero)return;
+    const o=obraPeloNomeAstro(nomeAstro);
+    if(!o){ semObra[nomeAstro]=(semObra[nomeAstro]||0)+1; return; }
+    const noPortal=mapas.find(function(m){
+      return String(m.numero)===numero && String(m.obra)===String(o.nome);
+    });
+    const reg={obra:o.nome, numero:numero, servico:servico, status:status,
+               responsavel:donoDaObra(o.nome)||'', nomeAstro:nomeAstro};
+    if(noPortal){
+      repetidos.push(reg);
+      // o Astro fechou e aqui continua aberto
+      if(/finaliz|conclu/i.test(status) && !noPortal.concluido){
+        divergentes.push({obra:o.nome, numero:numero, servico:servico,
+                          status:status, id:noPortal.id, etapa:noPortal.etapa});
+      }
+      return;
+    }
+    const fechado=/finaliz|conclu/i.test(status);
+    if(fechado)return;   // fechado nos dois lados: nao interessa
+    reg.etapa=etapaDoStatus(status);
+    reg.tipo=tipoSugerido(servico, ((tipos||[])[0]||{}).nome||'');
+    if(jaDisp.indexOf(chaveMapa(reg))>=0){ reg.marcado=false; dispensados.push(reg); return; }
+    reg.marcado=true;
+    novos.push(reg);
+  });
+  novos.sort(function(a,b){ return a.obra.localeCompare(b.obra)||(Number(a.numero)-Number(b.numero)); });
+  impAnalise={novos:novos, repetidos:repetidos, semObra:semObra, dispensados:dispensados,
+              divergentes:divergentes, mostrarDisp:false, em:(pac&&pac.em)||''};
+  renderImportAstro();
+}
+
+function renderImportAstro(){
+  const a=impAnalise; if(!a)return;
+  const semObraLista=Object.keys(a.semObra).sort();
+  const soMinhas=document.getElementById('impSoMinhas');
+  const marcado=soMinhas?soMinhas.checked:lerSoMinhas();
+  let base=a.novos.slice();
+  if(a.mostrarDisp)base=base.concat(a.dispensados.map(function(r){
+    if(r.marcado===undefined)r.marcado=false; return r;
+  }));
+  const vis=marcado?base.filter(function(r){return r.responsavel===currentUser;}):base;
+  const sel=vis.filter(function(r){return r.marcado;});
+
+  let tiposOpc=(tipos||[]).map(function(t){
+    return '<option value="'+t.nome+'">'+t.nome+' ('+t.dias+' dias \u00fateis)</option>';
+  }).join('');
+
+  const el=document.getElementById('impPasso2');
+  el.innerHTML=
+    '<div class="imp-cols">'+
+      '<div class="imp-n novo"><div class="l">Novos</div><div class="v c-green">'+a.novos.length+'</div></div>'+
+      '<div class="imp-n rep"><div class="l">J&aacute; cadastrados</div><div class="v">'+a.repetidos.length+'</div></div>'+
+      '<div class="imp-n '+(semObraLista.length?'erro':'rep')+'"><div class="l">Obra n&atilde;o reconhecida</div><div class="v '+(semObraLista.length?'c-red':'')+'">'+semObraLista.length+'</div></div>'+
+      (a.divergentes.length?'<div class="imp-n div"><div class="l">Fechados no Astro</div><div class="v" style="color:#D97706">'+a.divergentes.length+'</div></div>':'')+
+    '</div>'+
+
+    (a.divergentes.length
+      ? '<div class="imp-div"><span class="tt">&#9888;&#65039; '+a.divergentes.length+' mapa'+(a.divergentes.length!==1?'s':'')+
+        ' j&aacute; finalizado'+(a.divergentes.length!==1?'s':'')+' no Astro, mas ainda aberto'+(a.divergentes.length!==1?'s':'')+' aqui</span>'+
+        '<ul>'+a.divergentes.slice(0,8).map(function(d){
+          return '<li><b>'+d.numero+'</b> &middot; '+d.obra+' &middot; '+d.servico+' <span style="color:var(--muted)">('+d.status+')</span></li>';
+        }).join('')+(a.divergentes.length>8?'<li style="color:var(--muted)">e mais '+(a.divergentes.length-8)+'...</li>':'')+'</ul>'+
+        '<div style="margin-top:8px;"><button class="btn-sec" onclick="concluirDivergentes()">Marcar '+
+        a.divergentes.length+' como conclu&iacute;do'+(a.divergentes.length!==1?'s':'')+' aqui</button></div></div>'
+      : '')+
+
+    (semObraLista.length
+      ? '<div class="imp-aviso"><span class="tt">N&atilde;o achei estas obras no portal</span>'+
+        semObraLista.map(function(n){return '<code>'+n.replace(/</g,'&lt;')+'</code> ('+a.semObra[n]+')';}).join(' &nbsp; ')+
+        '<div style="margin-top:6px;">Abra a obra em <b>Divis&atilde;o de Obras</b> e escreva esse nome no campo <b>Nomes no Astro</b>. Depois importe de novo &mdash; nada se perde.</div></div>'
+      : '')+
+
+    ((a.novos.length||(a.mostrarDisp&&a.dispensados.length))
+      ? '<div class="imp-ctl">'+
+          '<label><input type="checkbox" id="impSoMinhas" '+(marcado?'checked':'')+' onchange="gravarSoMinhas(this.checked);renderImportAstro()"> S&oacute; as minhas obras</label>'+
+          '<span style="margin-left:auto;font-size:12px;color:var(--muted);">Trocar todos para:</span>'+
+          '<select class="fsel" id="impTipo" onchange="tipoParaTodosImp(this.value)">'+tiposOpc+'</select>'+
+          '<span style="font-size:12px;color:var(--muted);">Data: <b>'+fmtBR(hojeISO())+'</b></span>'+
+        '</div>'+
+        '<div class="imp-sel">'+
+          '<span class="cnt">'+sel.length+' de '+vis.length+' marcado'+(sel.length!==1?'s':'')+'</span>'+
+          '<button onclick="marcarTodosImp(true)">Marcar todos</button>'+
+          '<button onclick="marcarTodosImp(false)">Desmarcar todos</button>'+
+          '<span style="color:var(--muted);">Desmarque o que a engenharia controla.</span>'+
+        '</div>'+
+        '<div class="imp-lista"><table><thead><tr>'+
+          '<th class="ck"></th><th>Obra</th><th>N&ordm;</th><th>Servi&ccedil;o</th><th>Tipo</th><th>Etapa</th><th>Respons&aacute;vel</th>'+
+        '</tr></thead><tbody>'+
+        vis.map(function(r,i){
+          const k=chaveMapa(r).replace(/"/g,'');
+          return '<tr class="'+(r.marcado?'':'off')+'" onclick="virarImp(\''+k.replace(/'/g,"\\'")+'\')">'+
+            '<td class="ck"><input type="checkbox" '+(r.marcado?'checked':'')+' onclick="event.stopPropagation();virarImp(\''+k.replace(/'/g,"\\'")+'\')"></td>'+
+            '<td>'+r.obra+'</td><td style="font-weight:700">'+r.numero+'</td>'+
+            '<td style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+r.servico.replace(/"/g,'')+'">'+r.servico+'</td>'+
+            '<td onclick="event.stopPropagation()"><select class="tsel" onchange="tipoDoImp(\''+k.replace(/'/g,"\\'")+'\',this.value)">'+
+              (tipos||[]).map(function(t){return '<option'+(t.nome===r.tipo?' selected':'')+'>'+t.nome+'</option>';}).join('')+
+            '</select></td>'+
+            '<td style="color:var(--muted);font-size:11px">'+rotEtapa(r.etapa)+'<br><span style="opacity:.7">'+r.status+'</span></td>'+
+            '<td>'+(r.responsavel||'<span style="color:var(--red)">sem comprador</span>')+'</td></tr>';
+        }).join('')+
+        '</tbody></table></div>'+
+        '<div class="imp-ctl" style="margin-top:10px;margin-bottom:0;">'+
+          '<label><input type="checkbox" id="impLembrar" checked> N&atilde;o mostrar os desmarcados nas pr&oacute;ximas vezes</label>'+
+        '</div>'+
+        '<div style="font-size:11.5px;color:var(--muted);margin-top:8px;">'+
+          'Vou lan&ccedil;ar <b>'+sel.length+'</b> mapa'+(sel.length!==1?'s':'')+' com a data de hoje. '+
+          'O tipo foi adivinhado pelo nome do servi&ccedil;o e a etapa veio do status do Astro &mdash; confira e corrija na lista. '+
+          'O respons&aacute;vel vem da Divis&atilde;o de Obras.</div>'+
+        ''
+      : '<div class="imp-ok">Nenhum mapa novo &mdash; tudo que veio do Astro j&aacute; est&aacute; no portal.</div>')+
+
+    // o aviso de dispensados fica fora, para dar pra resgatar mesmo sem mapa novo
+    (a.dispensados.length
+      ? '<div class="imp-disp">'+a.dispensados.length+' mapa'+(a.dispensados.length!==1?'s':'')+
+        ' que voc&ecirc; dispensou antes '+(a.mostrarDisp?'(aparecendo na lista acima) ':'')+
+        '&mdash; <a onclick="verDispensados()">'+(a.mostrarDisp?'esconder':'mostrar')+'</a>'+
+        ' &middot; <a onclick="limparDispensados()">limpar a lista</a></div>'
+      : '');
+
+  document.getElementById('impPasso1').style.display='none';
+  el.style.display='';
+  document.getElementById('impBtnLer').style.display='none';
+  document.getElementById('impBtnVoltar').style.display='';
+  document.getElementById('impBtnGravar').style.display=sel.length?'':'none';
+  document.getElementById('impBtnGravar').textContent='Importar '+sel.length;
+  impAnalise.visiveis=vis;
+  impAnalise.selecionados=sel;
+}
+
+function rotEtapa(e){
+  return {nao_iniciado:'N&atilde;o iniciado', em_cotacao:'Em cota&ccedil;&atilde;o',
+          balizando:'Balizando', finalizado:'Finalizado', suspenso:'Suspenso'}[e]||e||'';
+}
+function tipoDoImp(chave,valor){
+  const a=impAnalise; if(!a)return;
+  const r=a.novos.concat(a.dispensados).find(function(x){return chaveMapa(x)===chave;});
+  if(r)r.tipo=valor;
+}
+function tipoParaTodosImp(valor){
+  const a=impAnalise; if(!a||!a.visiveis)return;
+  a.visiveis.forEach(function(r){ r.tipo=valor; });
+  renderImportAstro();
+}
+async function concluirDivergentes(){
+  const a=impAnalise; if(!a||!a.divergentes.length)return;
+  if(!confirm('Marcar '+a.divergentes.length+' mapa(s) como conclu\u00eddo aqui no portal?'))return;
+  let ok=0;
+  for(const d of a.divergentes){
+    try{
+      await sb.patch('mapas',d.id,{concluido:true,etapa:'finalizado'});
+      const m=mapas.find(function(x){return x.id===d.id;});
+      if(m){m.concluido=true;m.etapa='finalizado';}
+      audLog('editar','mapa',d.id,d.numero+' - '+d.obra,[{campo:'conclu\u00eddo',de:'n\u00e3o',para:'sim (Astro finalizou)'}]);
+      ok++;
+    }catch(e){}
+  }
+  a.divergentes=[];
+  renderImportAstro(); renderMapas(); renderMCStats();
+  toast(ok+' mapa'+(ok!==1?'s':'')+' marcado'+(ok!==1?'s':'')+' como conclu\u00eddo');
+}
+
+function virarImp(chave){
+  const a=impAnalise; if(!a)return;
+  const todos=a.novos.concat(a.dispensados);
+  const r=todos.find(function(x){return chaveMapa(x)===chave;});
+  if(!r)return;
+  r.marcado=!r.marcado;
+  renderImportAstro();
+}
+function marcarTodosImp(v){
+  const a=impAnalise; if(!a||!a.visiveis)return;
+  a.visiveis.forEach(function(r){ r.marcado=v; });
+  renderImportAstro();
+}
+function verDispensados(){
+  const a=impAnalise; if(!a)return;
+  a.mostrarDisp=!a.mostrarDisp;
+  renderImportAstro();
+}
+function limparDispensados(){
+  if(!confirm('Esquecer a lista de dispensados? Eles voltam a aparecer na pr\u00f3xima importa\u00e7\u00e3o.'))return;
+  gravarDispensados([]);
+  if(impAnalise){ impAnalise.dispensados.forEach(function(r){ r.marcado=true; impAnalise.novos.push(r); });
+                  impAnalise.dispensados=[]; impAnalise.mostrarDisp=false; }
+  renderImportAstro();
+  toast('Lista limpa');
+}
+
+async function gravarImportAstro(){
+  const a=impAnalise; if(!a||!a.selecionados||!a.selecionados.length)return;
+  const lista=a.selecionados.slice();
+  const lembrar=(document.getElementById('impLembrar')||{}).checked;
+  if(lembrar){
+    const fora=a.visiveis.filter(function(r){return !r.marcado;}).map(chaveMapa);
+    if(fora.length){
+      const atual=lerDispensados();
+      fora.forEach(function(k){ if(atual.indexOf(k)<0)atual.push(k); });
+      gravarDispensados(atual);
+    }
+  }
+  const semTipo=lista.filter(function(r){return !getTipo(r.tipo);});
+  if(semTipo.length){toast('Escolha o tipo de '+semTipo.length+' mapa(s)','err');return;}
+  const semDono=lista.filter(function(r){return !r.responsavel;});
+  if(semDono.length){
+    toast(semDono.length+' obra(s) sem comprador na Divis\u00e3o de Obras. Ajuste antes.','err');return;
+  }
+  const btn=document.getElementById('impBtnGravar');
+  btn.disabled=true; btn.textContent='Importando...';
+  const data=hojeISO();
+  let ok=0, erro=0;
+  for(const r of lista){
+    const t=getTipo(r.tipo);
+    const body={id:Date.now()+Math.floor(Math.random()*1000), numero:r.numero, obra:r.obra, tipo:r.tipo,
+      descricao:r.servico, responsavel:r.responsavel, data_solicitacao:data, prazo:addBiz(data,t.dias),
+      obs:'Importado do Astro', concluido:false, etapa:r.etapa||'nao_iniciado', motivo_suspenso:''};
+    try{
+      let n;
+      try{ n=await sb.post('mapas',body); }
+      catch(e1){ const b2={...body}; delete b2.etapa; delete b2.motivo_suspenso;
+                 n=await sb.post('mapas',b2); n[0].etapa=body.etapa; n[0].motivo_suspenso=''; }
+      mapas.unshift(n[0]); ok++;
+      audLog('criar','mapa',n[0].id,r.numero+' - '+r.obra,[{campo:'origem',de:'',para:'importado do Astro'}]);
+    }catch(e){ erro++; }
+  }
+  btn.disabled=false; btn.textContent='Importar';
+  closeOv('ovImpAstro');
+  renderMapas(); renderMCStats();
+  toast(ok+' mapa'+(ok!==1?'s':'')+' importado'+(ok!==1?'s':'')+(erro?' \u00b7 '+erro+' falhou':'' ),erro?'err':'ok');
+}
+
+// ── Nomes que a obra tem no Astro (sigla, Fase Cinza, Fase Azul...) ──
+function listaAstro(txt){
+  return String(txt||'').split(/[\n;]+/).map(function(x){return x.trim();})
+    .filter(function(x,i,a){return x&&a.indexOf(x)===i;});
+}
+function limpaAstro(txt){ return listaAstro(txt).join('\n'); }
+function previaAstro(){
+  const el=document.getElementById('odAstroPrevia');if(!el)return;
+  const l=listaAstro(document.getElementById('odAstro').value);
+  el.innerHTML=l.length?l.map(function(x){
+    return '<span class="astro-chip">'+x.replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];})+'</span>';
+  }).join(''):'';
+}
+// Acha a obra do portal a partir do nome que veio do Astro
+function obraPeloNomeAstro(nomeAstro){
+  const alvo=String(nomeAstro||'').trim().toUpperCase();
+  if(!alvo)return null;
+  const fonte=obrasDivisao.length?obrasDivisao:obras;
+  let o=fonte.find(function(x){return String(x.nome||'').toUpperCase()===alvo;});
+  if(o)return o;
+  return fonte.find(function(x){
+    return listaAstro(x.nomes_astro).some(function(a){return a.toUpperCase()===alvo;});
+  })||null;
 }
 function donoDaObra(nome){
   const fonte=obrasDivisao.length?obrasDivisao:obras;
@@ -4113,7 +4792,8 @@ function openObraDiv(){
   document.getElementById('odCoordenador').value='';
   document.getElementById('odApoio').value='';
   document.getElementById('odEngIni').value='';
-  document.getElementById('odEngIni').value='';
+  document.getElementById('odAstro').value='';previaAstro();
+  document.getElementById('odImportar').checked=true;
   document.getElementById('odStatus').value='andamento';
   document.getElementById('odAno').value=new Date().getFullYear();
   document.getElementById('odStatus').value='andamento';
@@ -4145,6 +4825,8 @@ function editObraDiv(id){
   document.getElementById('odCoordenador').value=o.coordenador||'';
   document.getElementById('odApoio').value=o.apoio||'';
   document.getElementById('odEngIni').value=o.eng_ini||'';
+  document.getElementById('odAstro').value=(o.nomes_astro||'');previaAstro();
+  document.getElementById('odImportar').checked=(o.importar_astro!==false);
   document.getElementById('odStatus').value=o.status||'andamento';
   document.getElementById('odDelBtn').style.display=isAdmin?'inline-block':'none';
   document.getElementById('obraDivTit').textContent='✏️ Editar Obra — '+o.nome;
@@ -4259,6 +4941,8 @@ async function saveObraDiv(){
       coordenador:document.getElementById('odCoordenador').value.trim(),
       apoio:document.getElementById('odApoio').value.trim(),
       eng_ini:document.getElementById('odEngIni').value.trim(),
+      nomes_astro:limpaAstro(document.getElementById('odAstro').value),
+      importar_astro:document.getElementById('odImportar').checked,
       status:document.getElementById('odStatus').value,
     };
   }else{
@@ -4272,6 +4956,8 @@ async function saveObraDiv(){
       coordenador:document.getElementById('odCoordenador').value.trim(),
       apoio:document.getElementById('odApoio').value.trim(),
       eng_ini:document.getElementById('odEngIni').value.trim(),
+      nomes_astro:limpaAstro(document.getElementById('odAstro').value),
+      importar_astro:document.getElementById('odImportar').checked,
       status:document.getElementById('odStatus').value,
     };
   }
@@ -4633,7 +5319,8 @@ function renderDiarioEq(){
   if(fi)lista=lista.filter(function(r){return r.impacto===fi;});
   if(bu)lista=lista.filter(function(r){return ((r.pessoa||'')+' '+(r.texto||'')+' '+(r.ref||'')).toLowerCase().includes(bu);});
   lista.sort(function(a,b){return b.data.localeCompare(a.data);});
-  renderDeqFicha();
+  deqPessoaAberta=fp||'';
+  renderDeqGrid();renderDeqDash();renderDeqFicha();
   if(!lista.length){c.innerHTML='<div class="empty">Nenhum registro ainda.<br><span style="font-size:12px;">Use o botão flutuante 📖 ou a Revisão do mês.</span></div>';return;}
   const agora=Date.now();
   c.innerHTML=lista.map(function(r){
@@ -4777,6 +5464,162 @@ async function semNovidadeEq(pessoa){
   }catch(e){toast('Erro','err');}
 }
 
+// ══ GRADE DE PESSOAS ══
+let deqPessoaAberta='';
+function deqResumo(nome){
+  const regs=deqVisiveis().filter(function(r){return r.pessoa===nome;});
+  const pos=regs.filter(function(r){return r.impacto==='pos';}).length;
+  const neg=regs.filter(function(r){return r.impacto==='neg';}).length;
+  const neu=regs.length-pos-neg;
+  const ult=regs.slice().sort(function(a,b){return b.data.localeCompare(a.data);})[0];
+  const ini=iniMes();
+  return {regs:regs,pos:pos,neg:neg,neu:neu,total:regs.length,ult:ult,
+          mes:regs.filter(function(r){return r.data>=ini;}).length};
+}
+function renderDeqGrid(){
+  const el=document.getElementById('deqGrid');if(!el)return;
+  if(deqPessoaAberta){el.style.display='none';return;}
+  el.style.display='';
+  el.innerHTML=TEAM.map(function(t){
+    const d=deqResumo(t.name);
+    const tot=d.total||1;
+    const semRegMes=d.total&&!d.mes;
+    return '<button class="deq-pc'+(d.total?'':' vazio')+(d.neg>d.pos&&d.total?' alerta':'')+'" onclick="abrirPessoaDeq(\''+t.name.replace(/'/g,"\\'")+'\')">'+
+      '<div class="tp">'+avEl(t.name,34,13)+'<div><div class="nm">'+t.name+'</div><div class="nv">'+(t.nivel||t.role||'')+'</div></div></div>'+
+      (d.total
+        ? '<div class="barra">'+
+            (d.pos?'<i style="width:'+(d.pos/tot*100)+'%;background:var(--green)"></i>':'')+
+            (d.neu?'<i style="width:'+(d.neu/tot*100)+'%;background:var(--border)"></i>':'')+
+            (d.neg?'<i style="width:'+(d.neg/tot*100)+'%;background:var(--red)"></i>':'')+
+          '</div>'+
+          '<div class="nums"><span class="c-green">\ud83d\udc4d <b>'+d.pos+'</b></span>'+
+            '<span>\u26aa <b>'+d.neu+'</b></span>'+
+            '<span class="c-red">\ud83d\udc4e <b>'+d.neg+'</b></span>'+
+            '<span style="margin-left:auto">'+d.total+' no total</span></div>'+
+          '<div class="ult">'+(semRegMes?'\u26a0\ufe0f nada este m\u00eas \u00b7 ':'')+'\u00faltimo: '+fmtBR(d.ult.data)+'</div>'
+        : '<div class="barra"></div><div class="nums"><span>Nenhum registro</span></div>'+
+          '<div class="ult">Clique para registrar</div>')+
+    '</button>';
+  }).join('');
+}
+
+// ══ PAINEL DE UMA PESSOA ══
+function abrirPessoaDeq(nome){
+  deqPessoaAberta=nome;
+  document.getElementById('deqFPessoa').value=nome;
+  renderDiarioEq();
+  const d=document.getElementById('deqDash');if(d)d.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function voltarDeqGrid(){
+  deqPessoaAberta='';
+  document.getElementById('deqFPessoa').value='';
+  renderDiarioEq();
+}
+function deqUltimosMeses(n){
+  const out=[],d=new Date();
+  d.setDate(1);
+  for(let i=n-1;i>=0;i--){
+    const m=new Date(d.getFullYear(),d.getMonth()-i,1);
+    out.push({ini:m.toISOString().slice(0,10),
+              fim:new Date(m.getFullYear(),m.getMonth()+1,1).toISOString().slice(0,10),
+              lb:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][m.getMonth()]});
+  }
+  return out;
+}
+function renderDeqDash(){
+  const el=document.getElementById('deqDash');if(!el)return;
+  const grid=document.getElementById('deqGrid');
+  const tit=document.getElementById('deqListaTit');
+  if(!deqPessoaAberta){el.style.display='none';if(grid)grid.style.display='';if(tit)tit.textContent='Registros da equipe';return;}
+  el.style.display='';if(grid)grid.style.display='none';
+  const nome=deqPessoaAberta, d=deqResumo(nome);
+  const m=(equipeDB||[]).find(function(x){return x.nome===nome;})||{};
+  if(tit)tit.textContent='Registros de '+nome;
+
+  // temas, ordenados pelo que mais aparece
+  const temas=DEQ_TAGS.map(function(t){
+    const rs=d.regs.filter(function(r){return r.tag===t.id;});
+    return {t:t,n:rs.length,
+            pos:rs.filter(function(r){return r.impacto==='pos';}).length,
+            neg:rs.filter(function(r){return r.impacto==='neg';}).length,
+            neu:rs.filter(function(r){return r.impacto==='neu';}).length};
+  }).filter(function(x){return x.n>0;}).sort(function(a,b){return b.n-a.n;});
+  const maxT=temas.length?temas[0].n:1;
+
+  // evolucao: 6 meses
+  const meses=deqUltimosMeses(6).map(function(mm){
+    const rs=d.regs.filter(function(r){return r.data>=mm.ini&&r.data<mm.fim;});
+    return {lb:mm.lb,pos:rs.filter(function(r){return r.impacto==='pos';}).length,
+            neg:rs.filter(function(r){return r.impacto==='neg';}).length,
+            neu:rs.filter(function(r){return r.impacto==='neu';}).length};
+  });
+  const maxM=Math.max(1,...meses.map(function(x){return Math.max(x.pos,x.neg,x.neu);}));
+  const alt=function(v){return v?Math.max(4,Math.round(v/maxM*72)):0;};
+
+  const semTema=d.regs.filter(function(r){return !r.tag;}).length;
+  const prim=d.regs.slice().sort(function(a,b){return a.data.localeCompare(b.data);})[0];
+
+  el.innerHTML=
+    '<button class="deq-volta" onclick="voltarDeqGrid()">\u2190 Toda a equipe</button>'+
+    '<div class="deq-cab">'+avEl(nome,46,18)+
+      '<div><div class="nm">'+nome+'</div><div class="nv">'+(m.nivel||'')+
+        (prim?' \u00b7 registros desde '+fmtBR(prim.data):'')+'</div></div>'+
+      '<div class="acoes">'+
+        '<button class="di-b-btn" onclick="abrirRegistroEq(\''+nome.replace(/'/g,"\\'")+'\')">\u2795 Registrar</button>'+
+        '<button class="di-b-btn sec" onclick="gerarRelatorioEquipe(\''+nome.replace(/'/g,"\\'")+'\')">\ud83d\udda8 PDF desta pessoa</button>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="deq-nums">'+
+      '<div class="deq-n"><div class="l">Total</div><div class="v c-text">'+d.total+'</div>'+
+        '<div class="s">'+d.mes+' este m\u00eas</div></div>'+
+      '<div class="deq-n" style="border-left:3px solid var(--green)"><div class="l">Positivos</div>'+
+        '<div class="v c-green">'+d.pos+'</div><div class="s">'+(d.total?Math.round(d.pos/d.total*100):0)+'% do total</div></div>'+
+      '<div class="deq-n" style="border-left:3px solid var(--red)"><div class="l">Negativos</div>'+
+        '<div class="v c-red">'+d.neg+'</div><div class="s">'+(d.total?Math.round(d.neg/d.total*100):0)+'% do total</div></div>'+
+      '<div class="deq-n"><div class="l">Tema que mais aparece</div>'+
+        '<div class="v" style="font-size:15px;padding-top:5px;">'+(temas.length?temas[0].t.ico+' '+temas[0].t.lbl:'\u2014')+'</div>'+
+        '<div class="s">'+(temas.length?temas[0].n+' registro'+(temas[0].n!==1?'s':''):'sem tema ainda')+'</div></div>'+
+    '</div>'+
+
+    '<div class="deq-paineis">'+
+      '<div class="deq-bloco"><h4>Em que ela mais foi pontuada</h4>'+
+        (temas.length
+          ? temas.map(function(x){
+              const w=x.n/maxT*100;
+              return '<div class="deq-tema"><div class="lb">'+x.t.ico+' '+x.t.lbl+
+                '<span class="q">'+x.n+'</span></div>'+
+                '<div class="bar" style="width:'+Math.max(12,w)+'%">'+
+                  (x.pos?'<i style="flex:'+x.pos+';background:var(--green)"></i>':'')+
+                  (x.neu?'<i style="flex:'+x.neu+';background:var(--border)"></i>':'')+
+                  (x.neg?'<i style="flex:'+x.neg+';background:var(--red)"></i>':'')+
+                '</div></div>';
+            }).join('')+
+            (semTema?'<div class="deq-bloco" style="box-shadow:none;border:none;padding:4px 0;"><div class="vazio">\u26aa '+semTema+' sem tema (m\u00eas sem ocorr\u00eancias)</div></div>':'')
+          : '<div class="vazio">Nenhum registro com tema ainda.</div>')+
+        '<div class="deq-leg"><span><i style="background:var(--green)"></i>positivo</span>'+
+          '<span><i style="background:var(--border)"></i>neutro</span>'+
+          '<span><i style="background:var(--red)"></i>negativo</span></div>'+
+      '</div>'+
+      '<div class="deq-bloco"><h4>\u00daltimos 6 meses</h4>'+
+        '<div class="deq-meses">'+
+          meses.map(function(x){
+            const vazio=!(x.pos||x.neu||x.neg);
+            return '<div class="deq-mes'+(vazio?' zero':'')+'" title="'+x.lb+': '+
+              (vazio?'nenhum registro':x.pos+' positivo(s), '+x.neu+' neutro(s), '+x.neg+' negativo(s)')+'"><div class="cols">'+
+              (x.pos?'<i style="height:'+alt(x.pos)+'px;background:var(--green)"></i>':'')+
+              (x.neu?'<i style="height:'+alt(x.neu)+'px;background:var(--border)"></i>':'')+
+              (x.neg?'<i style="height:'+alt(x.neg)+'px;background:var(--red)"></i>':'')+
+            '</div><div class="lb">'+x.lb+'</div></div>';
+          }).join('')+
+        '</div>'+
+        '<div class="deq-leg"><span><i style="background:var(--green)"></i>positivo</span>'+
+          '<span><i style="background:var(--border)"></i>neutro</span>'+
+          '<span><i style="background:var(--red)"></i>negativo</span></div>'+
+      '</div>'+
+    '</div>';
+}
+
 // ── ficha da pessoa: registros agrupados pelas 5 categorias (apoio ao 1:1) ──
 function renderDeqFicha(){
   const el=document.getElementById('deqFicha');if(!el)return;
@@ -4835,11 +5678,12 @@ function deqEvidencias(pessoa,critIdx){
 }
 
 // ── PDF por pessoa ──
-function gerarRelatorioEquipe(){
-  const vis=deqVisiveis();
+function gerarRelatorioEquipe(so){
+  let vis=deqVisiveis();
+  if(so)vis=vis.filter(function(r){return r.pessoa===so;});
   if(!vis.length){toast('Nenhum registro para imprimir','err');return;}
   const hoje=new Date().toLocaleDateString('pt-BR');
-  const pessoas=[...new Set(vis.map(function(r){return r.pessoa;}))].sort();
+  const pessoas=so?[so]:[...new Set(vis.map(function(r){return r.pessoa;}))].sort();
   let html='<div class="print-header"><div>'+
     '<div class="print-title">MpH Engenharia — Portal de Suprimentos</div>'+
     '<div class="print-sub">Diário de Suprimentos — ciclo '+cicloAtual()+'/'+(parseInt(cicloAtual())+1)+'</div>'+
@@ -5692,6 +6536,13 @@ window.addEventListener('focus',pararPisca);
 
 let alarmeAtual=null, sonecas=[];
 function dispararAlarme(op){
+  // se voce esta no meio de um modal, o alarme espera em vez de cobrir a tela
+  const ocupado=document.querySelector('.overlay.open');
+  if(ocupado){
+    op.quando=Date.now()+45000;
+    if(!sonecas.some(function(x){return x.tag&&x.tag===op.tag;}))sonecas.push(op);
+    return;
+  }
   alarmeAtual=op;
   tocarSom(somAlarme(op.tipo));
   if(document.hidden)piscarTitulo('\u26a0 (1) '+op.titulo);
@@ -6921,7 +7772,7 @@ function gerarRelatorioAuditoria(){
 
 // ── CONTROLE DE VERSAO E SESSAO ──
 // Marcador da build. Trocado a cada publicação.
-const APP_VER='2026.11.26.1031'; /*BUILD*/
+const APP_VER='2026.12.01.1025'; /*BUILD*/
 let sessaoIniciadaEm=Date.now();
 let ultimaChecagem=0;
 let avisoVersaoMostrado=false;
